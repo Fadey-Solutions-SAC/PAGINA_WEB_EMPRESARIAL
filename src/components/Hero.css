@@ -582,10 +582,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.hero__routes-grid--5 {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
 .hero__route {
   display: flex;
   flex-direction: column;

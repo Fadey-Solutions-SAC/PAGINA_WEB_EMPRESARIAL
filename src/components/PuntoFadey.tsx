@@ -82,9 +82,9 @@ const puntoTrustItems = [
 
 const planTierDefs = [
   {
-    id: "inicial",
-    name: "Inicial",
-    price: "70",
+    id: "basico",
+    name: "Básico",
+    price: "80",
     accent: "blue" as const,
     icon: "rocket" as const,
     ribbon: null as string | null,
@@ -95,18 +95,6 @@ const planTierDefs = [
       "Catálogo de productos",
       "Caja (apertura, cobro y cierre)",
       "Historial de ventas",
-    ],
-  },
-  {
-    id: "basico",
-    name: "Básico",
-    price: "95",
-    accent: "teal" as const,
-    icon: "store" as const,
-    ribbon: null,
-    featured: false,
-    desc: "Agrega escaneo e informes para agilizar el día a día",
-    newModules: [
       "Códigos de barras (lector y cámara)",
       "Unidades y presentaciones",
       "Informes de ventas",
@@ -116,39 +104,26 @@ const planTierDefs = [
   {
     id: "estandar",
     name: "Estándar",
-    price: "120",
+    price: "118",
     accent: "cyan" as const,
     icon: "boxes" as const,
     ribbon: "Recomendado",
     featured: true,
-    desc: "Control de stock y almacenes para minimarkets en crecimiento",
+    desc: "Control de stock, almacenes y clientes para comercios en crecimiento",
     newModules: [
       "Inventario y kardex",
       "Almacenes",
       "Transferencias y ajustes",
       "Alertas de stock",
-    ],
-  },
-  {
-    id: "profesional",
-    name: "Profesional",
-    price: "150",
-    accent: "navy" as const,
-    icon: "chart" as const,
-    ribbon: null,
-    featured: false,
-    desc: "Clientes, crédito y compras para una operación más completa",
-    newModules: [
       "Clientes",
       "Créditos y abonos",
       "Compras y proveedores",
-      "Informes de compras e inventario",
     ],
   },
   {
     id: "empresarial",
     name: "Empresarial",
-    price: "180",
+    price: "162",
     accent: "gold" as const,
     icon: "crown" as const,
     ribbon: "Más completo",
@@ -322,29 +297,12 @@ function PuntoPlanIcon({
           <path d="M8 11c-2-4-1-8 4-8s6 4 4 8" />
         </svg>
       );
-    case "store":
-      return (
-        <svg {...common} aria-hidden="true" focusable="false">
-          <path d="M4 10h16V8l-2-4H6L4 8z" />
-          <path d="M6 10v10h12V10" />
-          <path d="M10 14h4" />
-        </svg>
-      );
     case "boxes":
       return (
         <svg {...common} aria-hidden="true" focusable="false">
           <path d="M3 8l9-4 9 4-9 4-9-4z" />
           <path d="M3 8v8l9 4 9-4V8" />
           <path d="M12 12v8" />
-        </svg>
-      );
-    case "chart":
-      return (
-        <svg {...common} aria-hidden="true" focusable="false">
-          <path d="M4 19h16" />
-          <path d="M7 16V9" />
-          <path d="M12 16V6" />
-          <path d="M17 16v-4" />
         </svg>
       );
     case "crown":
@@ -629,7 +587,7 @@ export function PuntoFadey() {
             </h2>
             <p className="punto-plans__lead">
               Cada plan conserva lo del anterior y suma módulos reales de Punto
-              Fadey. Desde S/ 70 hasta S/ 180 al mes.
+              Fadey. Desde S/ 80 hasta S/ 162 al mes.
             </p>
           </header>
 

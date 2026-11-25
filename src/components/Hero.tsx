@@ -1,6 +1,5 @@
 import { useEffect, useId, useState } from "react";
 import { goToSection } from "../lib/goToSection";
-import { ERP_FADEY_PUBLIC } from "../lib/products";
 import "./Hero.css";
 
 const exploreOptions = [
@@ -99,13 +98,6 @@ const businessRoutes = [
     accent: "cyan",
   },
   {
-    id: "erp",
-    title: "Digitalizar mi empresa",
-    desc: "ERP y sistemas empresariales personalizados.",
-    href: "#erp",
-    accent: "blue",
-  },
-  {
     id: "web",
     title: "Crear mi página web",
     desc: "Webs profesionales que convierten visitantes en clientes.",
@@ -127,7 +119,7 @@ const heroFeatures = [
   {
     id: "gestion",
     label: "Gestión de negocios",
-    href: ERP_FADEY_PUBLIC ? "#erp" : "#resto",
+    href: "#resto",
   },
   { id: "medida", label: "Soluciones a medida", href: "#contacto" },
 ] as const;
@@ -393,10 +385,9 @@ export function Hero() {
         <div className="hero__routes">
           <h2 className="hero__routes-title">¿Qué necesitas para tu negocio?</h2>
           <div
-            className={`hero__routes-grid${ERP_FADEY_PUBLIC ? " hero__routes-grid--5" : ""}`}
+            className="hero__routes-grid"
           >
             {businessRoutes
-              .filter((route) => ERP_FADEY_PUBLIC || route.id !== "erp")
               .map((route) => (
               <a
                 key={route.id}

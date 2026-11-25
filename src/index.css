@@ -163,7 +163,6 @@ html[data-theme="emerald"] .login__glow {
 html[data-theme="emerald"] .section--blue .section__title,
 html[data-theme="emerald"] .hero__title,
 html[data-theme="emerald"] .hero__desc,
-html[data-theme="emerald"] .erp .section__title,
 html[data-theme="emerald"] .resto .section__title,
 html[data-theme="emerald"] .resto .section__lead {
   color: #f2f7f8;
@@ -189,8 +188,7 @@ html[data-theme="emerald"] .hero__intent-label {
 }
 
 html[data-theme="emerald"] .hero__title em,
-html[data-theme="emerald"] .section__lead strong,
-html[data-theme="emerald"] .erp .section__lead strong {
+html[data-theme="emerald"] .section__lead strong {
   color: var(--cyan);
 }
 
@@ -258,14 +256,12 @@ html[data-theme="emerald"] .web.section--light .web-tier strong {
   color: #00a85a !important;
 }
 
-html[data-theme="emerald"] .erp-panel,
 html[data-theme="emerald"] .resto-shot {
   border-color: rgba(0, 230, 118, 0.4);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 html[data-theme="emerald"] .resto__chip,
-html[data-theme="emerald"] .erp__chip,
 html[data-theme="emerald"] .resto__audience li {
   background: rgba(10, 61, 48, 0.9);
   border-color: rgba(0, 230, 118, 0.35);
@@ -531,16 +527,6 @@ ul {
   background: rgba(255, 255, 255, 0.06);
 }
 
-/* Variation C: hex — ERP */
-.section--light-c::before {
-  background-image: var(--bg-light-hex);
-  background-position: center 40%;
-}
-
-.section--light-c::after {
-  background: rgba(255, 255, 255, 0.06);
-}
-
 /* Variation D: ondas — Desarrollo web */
 .section--light-d::before {
   background-image: var(--bg-light-wave);
@@ -611,17 +597,6 @@ ul {
   background: transparent;
 }
 
-/* C: curva (posición distinta) — planes ERP */
-.section--blue-c::before {
-  background-image: var(--bg-dark-curve);
-  background-position: 15% center;
-  background-size: 100% 100%;
-}
-
-.section--blue-c::after {
-  background: transparent;
-}
-
 /* D: diagonal (posición distinta) — soporte */
 .section--blue-d::before {
   background-image: var(--bg-dark-diagonal);
@@ -685,13 +660,11 @@ ul {
 }
 
 .plan-mineral--plata .resto-plan__price strong,
-.plan-mineral--plata .erp-plan__price strong,
 .plan-mineral--plata h4 {
   color: #3a4554;
 }
 
-.plan-mineral--plata .resto-plan__list li::before,
-.plan-mineral--plata .erp-plan__list li::before {
+.plan-mineral--plata .resto-plan__list li::before {
   background: #8e99a8;
   box-shadow: 0 0 8px rgba(142, 153, 168, 0.45);
 }
@@ -711,13 +684,11 @@ ul {
 }
 
 .plan-mineral--platino .resto-plan__price strong,
-.plan-mineral--platino .erp-plan__price strong,
 .plan-mineral--platino h4 {
   color: #1f3348;
 }
 
-.plan-mineral--platino .resto-plan__list li::before,
-.plan-mineral--platino .erp-plan__list li::before {
+.plan-mineral--platino .resto-plan__list li::before {
   background: #6f91ad;
   box-shadow: 0 0 8px rgba(111, 145, 173, 0.5);
 }
@@ -737,22 +708,17 @@ ul {
 }
 
 .plan-mineral--oro .resto-plan__price,
-.plan-mineral--oro .erp-plan__price,
 .plan-mineral--oro .resto-plan__desc,
-.plan-mineral--oro .erp-plan__desc,
-.plan-mineral--oro .resto-plan__list li,
-.plan-mineral--oro .erp-plan__list li {
+.plan-mineral--oro .resto-plan__list li {
   color: #6a4d16;
 }
 
 .plan-mineral--oro .resto-plan__price strong,
-.plan-mineral--oro .erp-plan__price strong,
 .plan-mineral--oro h4 {
   color: #7a5410;
 }
 
-.plan-mineral--oro .resto-plan__list li::before,
-.plan-mineral--oro .erp-plan__list li::before {
+.plan-mineral--oro .resto-plan__list li::before {
   background: #c9a227;
   box-shadow: 0 0 10px rgba(201, 162, 39, 0.55);
 }
@@ -780,22 +746,17 @@ ul {
 }
 
 .plan-mineral--diamante .resto-plan__price,
-.plan-mineral--diamante .erp-plan__price,
 .plan-mineral--diamante .resto-plan__desc,
-.plan-mineral--diamante .erp-plan__desc,
-.plan-mineral--diamante .resto-plan__list li,
-.plan-mineral--diamante .erp-plan__list li {
+.plan-mineral--diamante .resto-plan__list li {
   color: #cfe6f5;
 }
 
 .plan-mineral--diamante .resto-plan__price strong,
-.plan-mineral--diamante .erp-plan__price strong,
 .plan-mineral--diamante h4 {
   color: #f4fbff;
 }
 
-.plan-mineral--diamante .resto-plan__list li::before,
-.plan-mineral--diamante .erp-plan__list li::before {
+.plan-mineral--diamante .resto-plan__list li::before {
   background: var(--cyan-soft);
   box-shadow: 0 0 10px rgba(var(--accent-soft-rgb), 0.7);
 }
@@ -828,7 +789,6 @@ ul {
 .fadey-why__headline-accent,
 .resto .section__lead strong,
 .resto__offer,
-.erp .section__lead strong,
 .section__label,
 .cta.section.section--blue .section__label,
 .maint.section.section--blue .section__label,
@@ -930,15 +890,12 @@ ul {
 
 /* Intro productos: sin desplazamiento de reveal que “baje” el bloque */
 .resto .reveal,
-.resto .reveal.is-visible,
-.erp .reveal,
-.erp .reveal.is-visible {
+.resto .reveal.is-visible {
   transform: none;
 }
 
 /* Detalle de módulos: siempre visible, sin animación de entrada */
-.resto__modules,
-.erp__modules {
+.resto__modules {
   opacity: 1;
   transform: none;
   transition: none;

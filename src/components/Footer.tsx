@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { goToSection } from "../lib/goToSection";
 import { mailtoInfo, msgQuoteProduct, waUrl } from "../lib/whatsapp";
-import { ERP_FADEY_PUBLIC } from "../lib/products";
 import "./Footer.css";
 
 const WHATSAPP_EMPTY = waUrl();
@@ -36,9 +35,8 @@ export function Footer() {
             </span>
           </a>
           <p>
-            {ERP_FADEY_PUBLIC
-              ? "Tecnología que impulsa tu negocio. Resto Fadey, Punto Fadey, ERP Fadey, desarrollo web y soporte."
-              : "Tecnología que impulsa tu negocio. Resto Fadey, Punto Fadey, desarrollo web y soporte."}
+            Tecnología que impulsa tu negocio. Resto Fadey, Punto Fadey,
+            desarrollo web y soporte.
           </p>
         </div>
 
@@ -69,20 +67,6 @@ export function Footer() {
                 Punto Fadey
               </a>
             </li>
-            {ERP_FADEY_PUBLIC ? (
-            <li>
-              <a
-                href="/#erp"
-                onClick={(e) => {
-                  if (window.location.pathname !== "/") return;
-                  e.preventDefault();
-                  goToSection("#erp");
-                }}
-              >
-                ERP Fadey
-              </a>
-            </li>
-            ) : null}
             <li>
               <a
                 href="/#web"

@@ -1,4 +1,4 @@
-import { msgErpNotify, msgSoporte, waUrl } from "../lib/whatsapp";
+import { msgSoporte, waUrl } from "../lib/whatsapp";
 import "./SolutionsModel.css";
 
 const offerings = [
@@ -20,26 +20,13 @@ const offerings = [
     title: "POS para tiendas y comercios",
     items: ["Venta rápida", "Inventario y almacén", "Facturación electrónica"],
     meta: "Suscripción mensual",
-    price: "Desde S/ 70/mes",
+    price: "Desde S/ 80/mes",
     href: "#punto",
     external: false,
     cta: "Ver Punto Fadey",
     icon: "punto",
     metaIcon: "user",
     soon: false,
-  },
-  {
-    eyebrow: "ERP Fadey",
-    title: "Gestión integral empresarial",
-    items: ["Ventas y finanzas", "Inventario y compras", "Sucursales y usuarios"],
-    meta: "En desarrollo",
-    price: "Próximamente",
-    href: waUrl(msgErpNotify()),
-    external: true,
-    cta: "Avisarme",
-    icon: "erp",
-    metaIcon: "rocket",
-    soon: true,
   },
   {
     eyebrow: "Desarrollo web",
@@ -95,12 +82,6 @@ function OfferIcon({ type }: { type: (typeof offerings)[number]["icon"] }) {
           <path d="M7 9h6M7 12h10M7 15h4" />
         </svg>
       );
-    case "erp":
-      return (
-        <svg {...common}>
-          <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />
-        </svg>
-      );
     case "web":
       return (
         <svg {...common}>
@@ -137,13 +118,6 @@ function MetaIcon({ type }: { type: (typeof offerings)[number]["metaIcon"] }) {
           <path d="M5 19c1.4-3 4-4.5 7-4.5S17.6 16 19 19" />
         </svg>
       );
-    case "rocket":
-      return (
-        <svg {...common}>
-          <path d="M14 5c3-3 5-3 5-3s0 2-3 5l-5 5-4-4Z" />
-          <path d="m9 10-4 1-3 3 6 1 1 6 3-3 1-4" />
-        </svg>
-      );
     case "code":
       return (
         <svg {...common}>
@@ -175,7 +149,7 @@ export function SolutionsModel() {
           </p>
         </div>
 
-        <div className="model__grid model__grid--five">
+        <div className="model__grid model__grid--four">
           {offerings.map((item) => (
             <article
               key={item.eyebrow}

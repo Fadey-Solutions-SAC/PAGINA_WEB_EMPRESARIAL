@@ -3,17 +3,15 @@ import { Link } from "react-router-dom";
 import { useTheme, useTripleClick } from "../lib/theme";
 import { msgQuoteProduct, waUrl } from "../lib/whatsapp";
 import { goToSection } from "../lib/goToSection";
-import { ERP_FADEY_PUBLIC } from "../lib/products";
 import "./Header.css";
 
 const links = [
   { href: "/#resto", label: "Resto Fadey" },
   { href: "/#punto", label: "Punto Fadey" },
   { href: "/#web", label: "Desarrollo Web" },
-  { href: "/#erp", label: "ERP Fadey" },
   { href: "/#soporte", label: "Soporte" },
   { href: "/#contacto", label: "Contacto" },
-].filter((link) => ERP_FADEY_PUBLIC || link.href !== "/#erp");
+];
 
 const WHATSAPP_EMPTY = waUrl();
 const WHATSAPP_QUOTE = waUrl(msgQuoteProduct());

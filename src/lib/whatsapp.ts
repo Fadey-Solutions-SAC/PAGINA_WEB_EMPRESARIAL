@@ -90,30 +90,6 @@ export function msgPuntoInfo() {
   ].join("\n");
 }
 
-export function msgErpNotify(planName?: string) {
-  if (planName) {
-    return [
-      "Hola Fadey Solutions,",
-      "",
-      `Quiero que me avisen cuando la preventa o demostración de *ERP Fadey* esté disponible.`,
-      `Plan de interés: *${planName}*.`,
-      "",
-      "Nombre: ________",
-      "Empresa: ________",
-      "Ciudad: ________",
-    ].join("\n");
-  }
-  return [
-    "Hola Fadey Solutions,",
-    "",
-    "Quiero ser informado sobre la *funcionalidad total* del sistema ERP Fadey y que me avisen cuando esté disponible.",
-    "",
-    "Nombre: ________",
-    "Empresa: ________",
-    "Ciudad: ________",
-  ].join("\n");
-}
-
 export function msgSoporte() {
   return [
     "Hola Fadey Solutions,",
