@@ -286,41 +286,6 @@ export function AdminCollaborators({ token, searchQuery, onError, onToast }: Pro
     }
   }
 
-  async function toggleStatus(row: Collaborator) {
-    if (!token) return;
-    const next = row.employmentStatus === "active" ? "inactive" : "active";
-    try {
-      await api(`/api/collaborators/${row.id}`, {
-        method: "PATCH",
-        token,
-        body: JSON.stringify({ employmentStatus: next }),
-      });
-      onToast(next === "inactive" ? "Credencial desactivada" : "Colaborador reactivado");
-      await load();
-    } catch (err) {
-      onError(err instanceof Error ? err.message : "No se pudo cambiar el estado");
-    }
-  }
-
-  async function downloadQr(row: Collaborator, type: "png" | "svg") {
-    if (!token) return;
-    try {
-      const res = await fetch(apiUrl(`/api/collaborators/${row.id}/qr.${type}`), {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error("No se pudo descargar el QR");
-      const blob = await res.blob();
-      const href = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = href;
-      a.download = `${row.code}-qr.${type}`;
-      a.click();
-      URL.revokeObjectURL(href);
-    } catch (err) {
-      onError(err instanceof Error ? err.message : "No se pudo descargar el QR");
-    }
-  }
-
   return (
     <div className="admin__card collab-admin">
       <div className="admin__card-head">
@@ -351,7 +316,7 @@ export function AdminCollaborators({ token, searchQuery, onError, onToast }: Pro
           </select>
         </label>
         <p className="collab-admin__hint">
-          El buscador superior filtra por nombre, apellido, código o cargo.
+          El buscador superior filtra por nombre, apellido, código o cargo. Haz clic en un colaborador para editarlo o desactivarlo.
         </p>
       </div>
 
@@ -384,12 +349,17 @@ export function AdminCollaborators({ token, searchQuery, onError, onToast }: Pro
                     <strong>{row.code}</strong>
                   </td>
                   <td>
-                    <div className="collab-admin__person">
+                    <button
+                      type="button"
+                      className="collab-admin__person"
+                      onClick={() => void openEdit(row)}
+                      title="Editar colaborador"
+                    >
                       <img src={row.photoUrl} alt="" />
                       <span>
                         {row.firstName} {row.lastName}
                       </span>
-                    </div>
+                    </button>
                   </td>
                   <td>{row.position}</td>
                   <td>{row.area}</td>
@@ -405,28 +375,17 @@ export function AdminCollaborators({ token, searchQuery, onError, onToast }: Pro
                   </td>
                   <td>{row.updatedAt.slice(0, 10)}</td>
                   <td className="collab-admin__actions">
-                    <button type="button" className="linkish" onClick={() => void openEdit(row)}>
-                      Editar
-                    </button>
                     <button type="button" className="linkish" onClick={() => setPreview(row)}>
                       Fotocheck
                     </button>
-                    <button
-                      type="button"
+                    <a
                       className="linkish"
-                      onClick={() => window.open(`/colaboradores/${row.code}`, "_blank")}
+                      href={`/colaboradores/${row.code}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                      Perfil
-                    </button>
-                    <button type="button" className="linkish" onClick={() => void downloadQr(row, "png")}>
-                      QR PNG
-                    </button>
-                    <button type="button" className="linkish" onClick={() => void downloadQr(row, "svg")}>
-                      QR SVG
-                    </button>
-                    <button type="button" className="linkish" onClick={() => void toggleStatus(row)}>
-                      {row.employmentStatus === "active" ? "Desactivar" : "Activar"}
-                    </button>
+                      ID digital
+                    </a>
                   </td>
                 </tr>
               ))}

@@ -281,6 +281,11 @@ html[data-theme="emerald"] .admin {
   z-index: 1;
 }
 
+/* Las tarjetas no se encogen: el contenido crece y .admin__content hace scroll */
+.admin__content > .admin__card {
+  flex-shrink: 0;
+}
+
 .admin__content--resumen {
   overflow: hidden;
 }
@@ -647,7 +652,8 @@ html[data-theme="emerald"] .admin__content--config .admin__card {
   background: rgba(0, 207, 255, 0.04);
 }
 
-.admin__table button.linkish {
+.admin__table button.linkish,
+.admin__table a.linkish {
   color: var(--admin-cyan-soft);
   font-weight: 600;
   padding: 0;

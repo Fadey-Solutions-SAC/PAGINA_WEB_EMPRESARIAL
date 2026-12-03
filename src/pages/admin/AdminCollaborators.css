@@ -27,6 +27,23 @@
   display: flex;
   align-items: center;
   gap: 0.55rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.collab-admin__person:hover span {
+  color: var(--admin-cyan-soft);
+  text-decoration: underline;
+}
+
+.collab-admin__actions .linkish {
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .collab-admin__person img {

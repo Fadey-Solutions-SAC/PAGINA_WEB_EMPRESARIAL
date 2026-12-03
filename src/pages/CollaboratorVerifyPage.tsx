@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Header } from "../components/Header";
-import { Footer } from "../components/Footer";
 import { api } from "../lib/api";
 import { msgCollaboratorVerify, waUrl } from "../lib/whatsapp";
 import "./CollaboratorVerifyPage.css";
@@ -21,11 +19,28 @@ type PublicCollaborator = {
   updatedAt: string;
 };
 
+function formatDate(iso: string | null) {
+  if (!iso) return "—";
+  const [y, m, d] = iso.slice(0, 10).split("-");
+  return y && m && d ? `${d}/${m}/${y}` : "—";
+}
+
+/** Reloj en vivo: demuestra que la credencial se está consultando ahora (no es una captura). */
+function useNow() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  return now;
+}
+
 export function CollaboratorVerifyPage() {
   const { code = "" } = useParams();
   const [loading, setLoading] = useState(true);
   const [row, setRow] = useState<PublicCollaborator | null>(null);
   const [missing, setMissing] = useState(false);
+  const now = useNow();
 
   useEffect(() => {
     let cancel = false;
@@ -59,8 +74,8 @@ export function CollaboratorVerifyPage() {
   const title = missing
     ? "Credencial no encontrada"
     : row
-      ? `Verificación de colaborador ${row.code}`
-      : "Verificación de colaborador";
+      ? `Identificación digital ${row.code}`
+      : "Identificación digital";
 
   useEffect(() => {
     document.title = `${title} — FADEY SOLUTIONS`;
@@ -69,110 +84,112 @@ export function CollaboratorVerifyPage() {
     };
   }, [title]);
 
+  const stamp = now.toLocaleString("es-PE", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
+
   return (
-    <>
-      <Header />
-      <main className="verify">
-        <div className="container verify__wrap">
-          {loading ? (
-            <article className="verify__card">
-              <img className="verify__logo" src="/logo-fadey.png" alt="FADEY SOLUTIONS" />
-              <p className="verify__muted">Verificando credencial…</p>
-            </article>
-          ) : missing || !row ? (
-            <article className="verify__card">
-              <img className="verify__logo" src="/logo-fadey.png" alt="FADEY SOLUTIONS" />
-              <p className="verify__eyebrow">FADEY SOLUTIONS</p>
-              <h1>Credencial no encontrada</h1>
-              <p className="verify__lead">
-                No existe un perfil público asociado a este código. Si recibiste esta
-                credencial, comunícate con FADEY SOLUTIONS a través de sus canales oficiales.
-              </p>
-              <div className="verify__actions">
-                <a
-                  className="verify__btn verify__btn--wa"
-                  href={waUrl(msgCollaboratorVerify())}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Contactar con FADEY SOLUTIONS
-                </a>
-                <Link className="verify__btn verify__btn--home" to="/">
-                  Más sobre FADEY SOLUTIONS
-                </Link>
+    <main className="idcard-page">
+      <div className="idcard-page__wrap">
+        {loading ? (
+          <article className="idcard idcard--empty">
+            <img className="idcard__logo" src="/logo-fadey.png" alt="FADEY SOLUTIONS" />
+            <p className="idcard__muted">Verificando credencial…</p>
+          </article>
+        ) : missing || !row ? (
+          <article className="idcard idcard--empty idcard--off">
+            <img className="idcard__logo" src="/logo-fadey.png" alt="FADEY SOLUTIONS" />
+            <p className="idcard__brand">FADEY SOLUTIONS</p>
+            <h1 className="idcard__empty-title">Credencial no encontrada</h1>
+            <p className="idcard__muted">
+              No existe una identificación asociada a este código. Si te la mostraron,
+              comunícate con FADEY SOLUTIONS por sus canales oficiales.
+            </p>
+          </article>
+        ) : (
+          <article className={`idcard ${vigente ? "idcard--ok" : "idcard--off"}`}>
+            <header className="idcard__head">
+              <img className="idcard__logo" src="/logo-fadey.png" alt="" />
+              <div>
+                <p className="idcard__brand">FADEY SOLUTIONS</p>
+                <p className="idcard__kind">Identificación digital</p>
               </div>
-            </article>
-          ) : (
-            <article className={`verify__card ${vigente ? "is-ok" : "is-off"}`}>
-              <img className="verify__logo" src="/logo-fadey.png" alt="FADEY SOLUTIONS" />
-              <p className="verify__eyebrow">FADEY SOLUTIONS</p>
-              <h1>Verificación de colaborador</h1>
+            </header>
+
+            <div className="idcard__photo-ring">
               <img
-                className="verify__photo"
+                className="idcard__photo"
                 src={row.photoUrl}
                 alt={`${row.fullName}, colaborador de FADEY SOLUTIONS`}
               />
-              <h2>{row.fullName}</h2>
-              <p className="verify__code">{row.code}</p>
-              <dl className="verify__meta">
-                <div>
-                  <dt>Cargo</dt>
-                  <dd>{row.position}</dd>
-                </div>
-                <div>
-                  <dt>Área de trabajo</dt>
-                  <dd>{row.area}</dd>
-                </div>
-                <div>
-                  <dt>Estado de la credencial</dt>
-                  <dd className={vigente ? "is-ok" : "is-off"}>
-                    {row.credentialStatus === "vigente"
-                      ? "Vigente"
-                      : row.credentialStatus === "vencida"
-                        ? "Vencida"
-                        : "No vigente"}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Estado laboral</dt>
-                  <dd className={row.employmentStatus === "active" && vigente ? "is-ok" : "is-off"}>
-                    {row.employmentStatus === "active" ? "Activo" : "Inactivo"}
-                  </dd>
-                </div>
-              </dl>
-              {vigente ? (
-                <p className="verify__status verify__status--ok">
-                  Esta credencial se encuentra vigente. La persona identificada forma parte del
-                  equipo de FADEY SOLUTIONS a la fecha de esta consulta.
-                </p>
-              ) : (
-                <p className="verify__status verify__status--off">
-                  Esta credencial ya no se encuentra vigente. Para confirmar cualquier información,
-                  comunícate con FADEY SOLUTIONS a través de sus canales oficiales.
-                </p>
-              )}
-              <p className="verify__note">
-                Esta página confirma únicamente la identidad laboral publicada por FADEY SOLUTIONS.
-                No autoriza por sí sola operaciones, cobros ni representaciones específicas.
-              </p>
-              <div className="verify__actions">
-                <a
-                  className="verify__btn verify__btn--wa"
-                  href={waUrl(msgCollaboratorVerify(row.code))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Contactar con FADEY SOLUTIONS
-                </a>
-                <Link className="verify__btn verify__btn--home" to="/">
-                  Más sobre FADEY SOLUTIONS
-                </Link>
+            </div>
+
+            <h1 className="idcard__name">{row.fullName}</h1>
+            <p className="idcard__role">{row.position}</p>
+
+            <dl className="idcard__facts">
+              <div>
+                <dt>ID</dt>
+                <dd>{row.code}</dd>
               </div>
-            </article>
-          )}
+              <div>
+                <dt>Área</dt>
+                <dd>{row.area}</dd>
+              </div>
+              <div>
+                <dt>Emisión</dt>
+                <dd>{formatDate(row.issuedAt)}</dd>
+              </div>
+              <div>
+                <dt>Vence</dt>
+                <dd>{row.expiresAt ? formatDate(row.expiresAt) : "Indefinido"}</dd>
+              </div>
+            </dl>
+
+            <div className="idcard__status" role="status">
+              <span className="idcard__dot" aria-hidden="true" />
+              <strong>
+                {vigente
+                  ? "Credencial vigente"
+                  : row.credentialStatus === "vencida"
+                    ? "Credencial vencida"
+                    : "Credencial no vigente"}
+              </strong>
+            </div>
+            <p className="idcard__clock">
+              Consultado: <time dateTime={now.toISOString()}>{stamp}</time>
+            </p>
+          </article>
+        )}
+
+        {loading || missing || !row ? null : (
+        <p className="idcard-page__note">
+          {!vigente
+            ? "Esta persona ya no figura como colaborador activo. Para confirmar cualquier información, comunícate con FADEY SOLUTIONS."
+            : "Esta identificación confirma únicamente la relación laboral con FADEY SOLUTIONS. No autoriza por sí sola cobros ni operaciones."}
+        </p>
+        )}
+
+        <div className="idcard-page__actions">
+          <a
+            className="idcard-page__btn idcard-page__btn--wa"
+            href={waUrl(msgCollaboratorVerify(row?.code))}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Contactar con FADEY SOLUTIONS
+          </a>
+          <Link className="idcard-page__btn idcard-page__btn--home" to="/">
+            www.fadeysolutions.pe
+          </Link>
         </div>
-      </main>
-      <Footer />
-    </>
+      </div>
+    </main>
   );
 }
