@@ -542,3 +542,18 @@ html.is-fotocheck-preview body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Identificación digital (carnet horizontal) */
+.collab-idcard__sheet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.collab-idcard__img {
+  display: block;
+  width: min(100%, 720px);
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}

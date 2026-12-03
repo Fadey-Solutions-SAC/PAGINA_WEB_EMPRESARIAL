@@ -2,6 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import { createPortal } from "react-dom";
 import { api, apiUrl } from "../../lib/api";
 import { downloadFotocheckPdf } from "../../lib/fotocheckPdf";
+import {
+  downloadDigitalIdPdf,
+  downloadDigitalIdPng,
+  renderDigitalIdCanvas,
+} from "../../lib/digitalIdCard";
 import "./AdminCollaborators.css";
 
 export type Collaborator = {
@@ -117,6 +122,7 @@ export function AdminCollaborators({ token, searchQuery, onError, onToast }: Pro
   const [saving, setSaving] = useState(false);
   const [qrSvg, setQrSvg] = useState("");
   const [preview, setPreview] = useState<Collaborator | null>(null);
+  const [idPreview, setIdPreview] = useState<Collaborator | null>(null);
   const [audits, setAudits] = useState<Audit[]>([]);
   const [photoUploading, setPhotoUploading] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -378,14 +384,9 @@ export function AdminCollaborators({ token, searchQuery, onError, onToast }: Pro
                     <button type="button" className="linkish" onClick={() => setPreview(row)}>
                       Fotocheck
                     </button>
-                    <a
-                      className="linkish"
-                      href={`/colaboradores/${row.code}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <button type="button" className="linkish" onClick={() => setIdPreview(row)}>
                       ID digital
-                    </a>
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -553,6 +554,15 @@ export function AdminCollaborators({ token, searchQuery, onError, onToast }: Pro
           onClose={() => setPreview(null)}
         />
       ) : null}
+
+      {idPreview ? (
+        <DigitalIdPreview
+          row={idPreview}
+          token={token}
+          onClose={() => setIdPreview(null)}
+          onError={onError}
+        />
+      ) : null}
     </div>
   );
 }
@@ -678,6 +688,106 @@ function BadgePreview({
               <p className="fotocheck__web">www.fadeysolutions.pe</p>
             </article>
           </div>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function DigitalIdPreview({
+  row,
+  token,
+  onClose,
+  onError,
+}: {
+  row: Collaborator;
+  token: string | null;
+  onClose: () => void;
+  onError: (msg: string) => void;
+}) {
+  const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);
+  const [src, setSrc] = useState("");
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.add("is-fotocheck-preview");
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.documentElement.classList.remove("is-fotocheck-preview");
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!token) return;
+    let cancel = false;
+    (async () => {
+      try {
+        const res = await fetch(apiUrl(`/api/collaborators/${row.id}/qr.svg`), {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) throw new Error("No se pudo generar el QR");
+        const qrSvg = await res.text();
+        const c = await renderDigitalIdCanvas({
+          code: row.code,
+          fullName: `${row.firstName} ${row.lastName}`.trim().toUpperCase(),
+          position: row.position,
+          dni: row.dni,
+          area: row.area,
+          photoUrl: row.photoUrl,
+          qrSvg,
+        });
+        if (cancel) return;
+        setCanvas(c);
+        setSrc(c.toDataURL("image/png"));
+      } catch (err) {
+        if (cancel) return;
+        setFailed(true);
+        onError(err instanceof Error ? err.message : "No se pudo generar la identificación digital");
+      }
+    })();
+    return () => {
+      cancel = true;
+    };
+  }, [row, token, onError]);
+
+  return createPortal(
+    <div className="admin__modal-backdrop collab-print-overlay" onClick={onClose}>
+      <div className="collab-print" onClick={(e) => e.stopPropagation()}>
+        <div className="collab-print__toolbar">
+          <strong>Identificación digital</strong>
+          <div>
+            <button
+              type="button"
+              className="admin__btn admin__btn--primary"
+              onClick={() => canvas && downloadDigitalIdPng(canvas, row.code)}
+              disabled={!canvas}
+            >
+              Descargar PNG
+            </button>
+            <button
+              type="button"
+              className="admin__btn"
+              onClick={() => canvas && downloadDigitalIdPdf(canvas, row.code)}
+              disabled={!canvas}
+            >
+              Descargar PDF
+            </button>
+            <button type="button" className="admin__btn" onClick={onClose}>
+              Cerrar
+            </button>
+          </div>
+        </div>
+        <div className="collab-print__sheet collab-idcard__sheet">
+          {src ? (
+            <img className="collab-idcard__img" src={src} alt={`Identificación digital ${row.code}`} />
+          ) : (
+            <p className="admin__muted">
+              {failed ? "No se pudo generar la identificación digital." : "Generando identificación digital…"}
+            </p>
+          )}
         </div>
       </div>
     </div>,
